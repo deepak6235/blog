@@ -147,9 +147,23 @@ const UserProfile = () => {
   };
 
   return (
-    <div className="min-h-screen bg-sky-50 flex items-center justify-center p-4">
-      <div className="bg-white p-8 rounded-3xl shadow-2xl w-full max-w-md transition-transform hover:scale-[1.02] duration-300">
-        <h2 className="text-3xl font-bold text-sky-600 mb-6 text-center">My Profile</h2>
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 p-6">
+      <div className="container mx-auto max-w-2xl">
+        {/* Header */}
+        <div className="text-center mb-8">
+          <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-blue-500 to-indigo-600 rounded-2xl mb-4">
+            <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+          </div>
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">My Profile</h1>
+          <p className="text-gray-600">Manage your account information and settings</p>
+        </div>
+
+        {/* Profile Card */}
+        <div className="card">
+          <div className="card-body">
+            <h2 className="text-xl font-semibold text-gray-900 mb-6">Personal Information</h2>
 
         {/* Profile Fields */}
         <div className="space-y-4">
@@ -164,10 +178,10 @@ const UserProfile = () => {
                 name={field}
                 value={tempProfile[field]}
                 onChange={handleChange}
-                className={`w-full px-4 py-2 border rounded-xl focus:outline-none ${
+                className={`input ${
                   isEditing
-                    ? "border-sky-400 focus:ring-2 focus:ring-sky-400"
-                    : "border-gray-300 bg-gray-100 cursor-not-allowed"
+                    ? ""
+                    : "bg-gray-50 cursor-not-allowed"
                 }`}
                 readOnly={!isEditing}
               />
@@ -197,8 +211,8 @@ const UserProfile = () => {
                 name="phone"
                 value={tempProfile.phone}
                 onChange={handleChange}
-                className={`flex-1 px-4 py-2 border rounded-xl ${
-                  isEditing ? "border-sky-400 focus:ring-2 focus:ring-sky-400" : "border-gray-300 bg-gray-100 cursor-not-allowed"
+                className={`input flex-1 ${
+                  isEditing ? "" : "bg-gray-50 cursor-not-allowed"
                 }`}
                 readOnly={!isEditing}
               />
@@ -213,83 +227,100 @@ const UserProfile = () => {
               type="text"
               value={profile.age}
               readOnly
-              className="w-full px-4 py-2 border border-gray-300 bg-gray-100 rounded-xl cursor-not-allowed"
+              className="input bg-gray-50 cursor-not-allowed"
             />
           </div>
         </div>
 
-        {/* Profile Buttons */}
-        <div className="flex justify-center gap-4 mt-6">
-          {!isEditing ? (
-            <button
-              onClick={() => setIsEditing(true)}
-              className="bg-sky-500 hover:bg-sky-600 text-white font-semibold py-2 px-6 rounded-xl shadow-md transition"
-            >
-              Edit
-            </button>
-          ) : (
-            <>
-              <button
-                onClick={handleSaveProfile}
-                className="bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-6 rounded-xl shadow-md transition"
-              >
-                Save
-              </button>
-              <button
-                onClick={handleCancel}
-                className="bg-red-500 hover:bg-red-600 text-white font-semibold py-2 px-6 rounded-xl shadow-md transition"
-              >
-                 Cancel
-              </button>
-            </>
-          )}
+            {/* Profile Buttons */}
+            <div className="flex justify-center gap-4 mt-6">
+              {!isEditing ? (
+                <button
+                  onClick={() => setIsEditing(true)}
+                  className="btn btn-primary"
+                >
+                  <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                  </svg>
+                  Edit Profile
+                </button>
+              ) : (
+                <>
+                  <button
+                    onClick={handleSaveProfile}
+                    className="btn btn-success"
+                  >
+                    <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                    Save Changes
+                  </button>
+                  <button
+                    onClick={handleCancel}
+                    className="btn btn-secondary"
+                  >
+                    Cancel
+                  </button>
+                </>
+              )}
+            </div>
+          </div>
         </div>
 
         {/* Change Password Section */}
-        <div className="mt-8">
-          {!showPasswordChange ? (
-            <button
-              onClick={() => setShowPasswordChange(true)}
-              className="w-full bg-yellow-500 hover:bg-yellow-600 text-white font-semibold py-2 px-6 rounded-xl shadow-md transition"
-            >
-              🔑 Change Password
-            </button>
-          ) : (
-            <div className="space-y-4 mt-4">
-              {["currentPassword", "newPassword", "confirmPassword"].map((field) => (
-                <div key={field}>
-                  <label className="block text-gray-700 font-semibold mb-1">
-                    {field === "currentPassword"
-                      ? "Current Password"
-                      : field === "newPassword"
-                      ? "New Password"
-                      : "Confirm Password"}
-                  </label>
-                  <input
-                    type="password"
-                    name={field}
-                    value={passwordData[field]}
-                    onChange={handlePasswordChange}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-sky-400"
-                  />
+        <div className="card mt-8">
+          <div className="card-body">
+            <h2 className="text-xl font-semibold text-gray-900 mb-6">Security Settings</h2>
+            {!showPasswordChange ? (
+              <button
+                onClick={() => setShowPasswordChange(true)}
+                className="btn btn-secondary w-full"
+              >
+                <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+                Change Password
+              </button>
+            ) : (
+              <div className="space-y-4">
+                {["currentPassword", "newPassword", "confirmPassword"].map((field) => (
+                  <div key={field}>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      {field === "currentPassword"
+                        ? "Current Password"
+                        : field === "newPassword"
+                        ? "New Password"
+                        : "Confirm Password"}
+                    </label>
+                    <input
+                      type="password"
+                      name={field}
+                      value={passwordData[field]}
+                      onChange={handlePasswordChange}
+                      className="input"
+                    />
+                  </div>
+                ))}
+                <div className="flex justify-center gap-4 mt-6">
+                  <button
+                    onClick={handleSavePassword}
+                    className="btn btn-success"
+                  >
+                    <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                    Save Password
+                  </button>
+                  <button
+                    onClick={() => setShowPasswordChange(false)}
+                    className="btn btn-secondary"
+                  >
+                    Cancel
+                  </button>
                 </div>
-              ))}
-              <div className="flex justify-center gap-4">
-                <button
-                  onClick={handleSavePassword}
-                  className="bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-6 rounded-xl shadow-md transition"
-                >
-                  💾 Save
-                </button>
-                <button
-                  onClick={() => setShowPasswordChange(false)}
-                  className="bg-red-500 hover:bg-red-600 text-white font-semibold py-2 px-6 rounded-xl shadow-md transition"
-                >
-                  Cancel
-                </button>
               </div>
-            </div>
-          )}
+            )}
+          </div>
         </div>
       </div>
     </div>

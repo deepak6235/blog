@@ -82,93 +82,126 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-sky-50 via-white to-sky-100 p-4">
-      <div className="bg-white border border-sky-100 shadow-2xl rounded-3xl p-10 w-full max-w-md">
-        <div className="text-center mb-10">
-          <h1 className="text-4xl font-extrabold text-sky-600 tracking-tight">
-            Blog App
-          </h1>
-          <p className="text-gray-500 mt-2 text-sm">
-            Welcome back! Please login to continue ✍️
-          </p>
-        </div>
-
-        <form className="space-y-6" onSubmit={handleLogin}>
-          <div>
-            <label className="block text-gray-700 font-semibold mb-2">
-              Username or Email
-            </label>
-            <input
-              type="text"
-              placeholder="Enter your username or email"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-              className={`w-full px-4 py-2.5 border rounded-xl ${
-                errors.username ? "border-red-500" : "border-gray-300"
-              }`}
-            />
-            {errors.username && (
-              <p className="text-red-500 text-sm mt-1">{errors.username}</p>
-            )}
-          </div>
-
-          <div>
-            <label className="block text-gray-700 font-semibold mb-2">
-              Password
-            </label>
-            <div className="relative">
-              <input
-                type={showPassword ? "text" : "password"}
-                placeholder="Enter your password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className={`w-full px-4 py-2.5 border rounded-xl ${
-                  errors.password ? "border-red-500" : "border-gray-300"
-                }`}
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-2.5 text-gray-500"
-              >
-                {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
-              </button>
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 p-4">
+      <div className="w-full max-w-md animate-fade-in">
+        <div className="card">
+          <div className="card-body">
+            {/* Header */}
+            <div className="text-center mb-8">
+              <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-blue-500 to-indigo-600 rounded-2xl mb-4">
+                <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                </svg>
+              </div>
+              <h1 className="text-3xl font-bold text-gray-900 mb-2">
+                Welcome Back
+              </h1>
+              <p className="text-gray-600 text-sm">
+                Sign in to your account to continue
+              </p>
             </div>
-            {errors.password && (
-              <p className="text-red-500 text-sm mt-1">{errors.password}</p>
-            )}
+
+            {/* Form */}
+            <form className="space-y-6" onSubmit={handleLogin}>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  Username or Email
+                </label>
+                <input
+                  type="text"
+                  placeholder="Enter your username or email"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  className={`input ${
+                    errors.username ? "border-red-500 focus:border-red-500 focus:ring-red-500" : ""
+                  }`}
+                />
+                {errors.username && (
+                  <p className="text-red-500 text-sm mt-1 flex items-center gap-1">
+                    <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
+                    </svg>
+                    {errors.username}
+                  </p>
+                )}
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  Password
+                </label>
+                <div className="relative">
+                  <input
+                    type={showPassword ? "text" : "password"}
+                    placeholder="Enter your password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    className={`input pr-12 ${
+                      errors.password ? "border-red-500 focus:border-red-500 focus:ring-red-500" : ""
+                    }`}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
+                  >
+                    {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+                  </button>
+                </div>
+                {errors.password && (
+                  <p className="text-red-500 text-sm mt-1 flex items-center gap-1">
+                    <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
+                    </svg>
+                    {errors.password}
+                  </p>
+                )}
+              </div>
+
+              {serverError && (
+                <div className="bg-red-50 border border-red-200 rounded-lg p-3">
+                  <p className="text-red-600 text-sm flex items-center gap-2">
+                    <svg className="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
+                    </svg>
+                    {serverError}
+                  </p>
+                </div>
+              )}
+
+              <button
+                type="submit"
+                className="btn btn-primary w-full"
+              >
+                <LogIn size={18} />
+                Sign In
+              </button>
+            </form>
+
+            {/* Footer Links */}
+            <div className="mt-8 space-y-3">
+              <div className="text-center">
+                <p className="text-gray-600 text-sm">
+                  Don't have an account?{" "}
+                  <a
+                    href="/register"
+                    className="text-blue-600 hover:text-blue-700 font-medium transition-colors"
+                  >
+                    Create one here
+                  </a>
+                </p>
+              </div>
+              <div className="text-center">
+                <a
+                  href="/forget-password"
+                  className="text-gray-500 hover:text-gray-700 text-sm font-medium transition-colors"
+                >
+                  Forgot your password?
+                </a>
+              </div>
+            </div>
           </div>
-
-          {serverError && (
-            <p className="text-red-600 text-center text-sm">{serverError}</p>
-          )}
-
-          <button
-            type="submit"
-            className="w-full flex items-center justify-center gap-2 bg-sky-500 hover:bg-sky-600 text-white font-semibold py-2.5 rounded-xl transition-all"
-          >
-            <LogIn size={18} /> Login
-          </button>
-        </form>
-
-        <p className="text-center text-gray-600 text-sm mt-8">
-          Don’t have an account?{" "}
-          <a
-            href="/register"
-            className="text-sky-600 hover:underline font-semibold"
-          >
-            Register
-          </a>
-        </p>
-        <p className="text-center text-gray-600 text-sm mt-3">
-          Forgot Password?{" "}
-          <a
-            href="/forget-password"
-            className="text-sky-600 hover:underline font-semibold"
-          >
-            Reset
-          </a>
-        </p>
+        </div>
       </div>
     </div>
   );
